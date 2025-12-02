@@ -1,0 +1,36 @@
+﻿@model Apetrei_Alexandru_Lab6.Models.MovieRatingData
+
+@{
+    ViewData["Title"] = "Movie Recommendation";
+}
+
+<h2>Movie Recommendation</h2>
+
+<form method="get" asp-action="Recommend" asp-controller="Movie">
+    <div>
+        <label for="userId">User ID:</label>
+        <input type="number" step="1" name="userId" id="userId" required />
+    </div>
+    <div>
+        <label for="movieId">Movie ID:</label>
+        <input type="number" step="1" name="movieId" id="movieId" required />
+    </div>
+    <button type="submit">Get Recommendation</button>
+</form>
+
+@if (ViewBag.Score != null)
+{
+    <h3>Prediction Result</h3>
+    <p>User ID: @ViewBag.UserId</p>
+    <p>Movie ID: @ViewBag.MovieId</p>
+    <p>Score: @ViewBag.Score</p>
+
+    @if ((float)ViewBag.Score > 3.5)
+    {
+        <p style="color:green;">Recommendation: You should watch this movie!</p>
+    }
+    else
+    {
+        <p style="color:red;">Recommendation: This movie is not recommended for you.</p>
+    }
+}
